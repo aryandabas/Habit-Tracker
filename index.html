@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Habit Tracker</h1>
+        <div class="boxes">
+             <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+
+        <button id="reset">Reset</button>
+
+    </div>
+
+    <script>
+     const boxes = document.querySelectorAll(".box");
+      const resetBtn = document.getElementById("reset");
+
+    // Load saved state from localStorage
+    const savedState = JSON.parse(localStorage.getItem("habitState")) || [];
+
+    // Apply saved state to boxes
+    boxes.forEach((box, index) => {
+      if (savedState[index]) {
+        box.classList.add("active");
+      }
+
+      // Add click event listener
+      box.addEventListener("click", function() {
+        this.classList.toggle("active");
+        saveState();
+      });
+    });
+
+    // Save current state to localStorage
+    function saveState() {
+      const state = Array.from(boxes).map(box => box.classList.contains("active"));
+      localStorage.setItem("habitState", JSON.stringify(state));
+    }
+
+     resetBtn.onclick = () => {
+      boxes.forEach(b => b.classList.remove("active"));
+      localStorage.removeItem("habitState");
+    };
+  </script>
+</body>
+</html>
